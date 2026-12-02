@@ -1,7 +1,8 @@
 import streamlit as st
 import requests
+import os
 
-API_URL = "http://backend:8000/predict"
+API_URL = os.getenv("API_URL","http://127.0.0.1:8000/predict")
 
 st.title("Insurance Premium Predictor")
 st.markdown("Enter your details below:")
@@ -30,7 +31,7 @@ if st.button("Predict Premium Category"):
     }
 
     try:
-        response = requests.post(API_URL, json=input_data)
+        response = requests.post(API_URL, json=input_data, timeout=30)
         if response.status_code == 200:
             result = response.json()
 
@@ -56,5 +57,5 @@ if st.button("Predict Premium Category"):
             # """)
         else:
             st.error(f"API Error: {response.status_code} - {response.text}")
-    except requests.exceptions.ConnectionError:
-        st.error("Could not connect to the FastAPI server. Make sure it's running on port 8000.")
+    except requests.exceptions.RequestException as e:
+        st.error(f"Could not connect to FastAPI: {e}")
