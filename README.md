@@ -127,11 +127,11 @@ From the project root, run:
 uvicorn app:app --reload --host 0.0.0.0 --port 8000
 ```
 
-API root: <http://localhost:8000/>
+API root: <http://localhost:8000/> || <http://13.203.228.251:8501/>
 
-Interactive API documentation: <http://localhost:8000/docs>
+Interactive API documentation: <http://localhost:8000/docs> || <http://13.203.228.251:8000/>
 
-Health check: <http://localhost:8000/health>
+Health check: <http://localhost:8000/health> || <http://13.203.228.251:8000/health>
 
 ### 5. Start the Streamlit frontend
 
@@ -142,7 +142,7 @@ streamlit run frontend/predition_FE.py
 ```
 
 Open the local Streamlit URL shown in the terminal (normally
-<http://localhost:8501>).
+<http://localhost:8501> || <http://13.203.228.251:8501/>).
 
 For local use with separate processes, configure the frontend API URL
 as:
@@ -234,8 +234,8 @@ docker compose up -d
 
 Then open:
 
--   Streamlit frontend: <http://localhost:8501>
--   FastAPI API docs: <http://localhost:8000/docs>
+-   Streamlit frontend: <http://localhost:8501> || <http://13.203.228.251:8501>
+-   FastAPI API docs: <http://localhost:8000/docs> || <http://13.203.228.251:8000/docs>
 
 Make sure the frontend API URL points to `http://backend:8000/predict`
 when the two services run together in Docker Compose.
