@@ -31,7 +31,7 @@ prediction, confidence score, and class-wise probabilities.
 
 ## Project Demo Video
 Watch the complete project demonstration here:
-https://www.loom.com/share/2c7d084dd31648c7adce37531595bafa
+https://www.loom.com/share/a97e919139ec44e78b07c1935848c85d
 
 ## Tech Stack
 
