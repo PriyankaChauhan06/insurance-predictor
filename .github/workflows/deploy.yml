@@ -66,3 +66,8 @@ jobs:
 
       - name: Update Local Docker Containers
         run: docker compose up -d --force-recreate --remove-orphans
+      
+      - name: Deploy Local Docker
+        run: |
+          docker compose down
+          docker compose up -d --build --remove-orphans
