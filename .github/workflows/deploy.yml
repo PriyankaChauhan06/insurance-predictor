@@ -47,8 +47,17 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             cd /home/ubuntu
+
+            echo "Pulling latest Docker images..."
             docker compose pull
+
+            echo "Deploying containers..."
             docker compose up -d --remove-orphans
+
+            echo "Cleaning unused Docker resources..."
+            docker system prune -f
+
+            echo "AWS deployment completed!"
 
   deploy-local-docker:
     runs-on: self-hosted
