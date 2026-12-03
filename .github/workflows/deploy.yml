@@ -61,12 +61,6 @@ jobs:
       - name: Check Docker
         run: docker version
 
-      - name: Build Local Docker Images
-        run: docker compose build
-
-      - name: Update Local Docker Containers
-        run: docker compose up -d --force-recreate --remove-orphans
-      
       - name: Deploy Local Docker
         run: |
           docker compose down
