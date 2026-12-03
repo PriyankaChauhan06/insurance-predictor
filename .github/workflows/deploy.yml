@@ -49,3 +49,20 @@ jobs:
             cd /home/ubuntu
             docker compose pull
             docker compose up -d --remove-orphans
+
+  deploy-local-docker:
+    runs-on: self-hosted
+    needs: build-and-deploy
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Docker
+        run: docker version
+
+      - name: Build Local Docker Images
+        run: docker compose build
+
+      - name: Update Local Docker Containers
+        run: docker compose up -d --force-recreate --remove-orphans
