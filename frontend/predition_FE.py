@@ -4,7 +4,7 @@ import os
 
 API_URL = os.getenv("API_URL","http://127.0.0.1:8000/predict")
 
-st.title("Insurance Premium Predictor :money_with_wings:")
+st.title("Insurance Premium Predictor")
 st.markdown("Enter your details below:")
 
 # Input fields
