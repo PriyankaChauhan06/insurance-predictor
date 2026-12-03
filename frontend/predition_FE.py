@@ -5,7 +5,7 @@ import os
 API_URL = os.getenv("API_URL","http://127.0.0.1:8000/predict")
 
 st.set_page_config(
-    page_title="AAAAAAAAAAAA",
+    page_title="Insurance Premium Predictor",
     page_icon="🛡️",
     layout="centered"
 )
